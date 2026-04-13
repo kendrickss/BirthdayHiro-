@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hiro Sayang..</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-green: #b2c8ba;
+            --light-green: #dce3de;
+            --soft-white: #fcfaf1;
+            --dark-sage: #6b8c70;
+            --accent-green: #8eb486;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--soft-white);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--dark-sage);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, var(--light-green) 0%, var(--soft-white) 100%);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--dark-sage);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .wishes-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .wish-btn {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid var(--sage-green);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 700;
+            color: var(--dark-sage);
+        }
+
+        .wish-btn:hover {
+            background: var(--sage-green);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .wish-btn.active {
+            background: var(--accent-green);
+            color: white;
+            box-shadow: 0 5px 15px rgba(142, 180, 134, 0.4);
+        }
+
+        #surprise-box {
+            margin-top: 40px;
+            min-height: 300px;
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            border: 2px dashed var(--sage-green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .surprise-img {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 5px solid var(--light-green);
+        }
+
+        .surprise-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--dark-sage);
+            font-style: italic;
+            white-space: pre-line; /* Agar baris baru/enter terbaca */
+        }
+
+        .deco { position: fixed; z-index: -1; pointer-events: none; opacity: 0.5; font-size: 2rem; }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .wishes-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="deco" style="top: 5%; left: 5%;">🍃</div>
+    <div class="deco" style="bottom: 10%; right: 5%;">✨</div>
+
+    <header>
+        <p style="letter-spacing: 3px;">A SPECIAL SURPRISE</p>
+        <h1>Happy Birthday!</h1>
+        <p>Click the wishes below to see your gifts</p>
+    </header>
+
+    <section id="wishes-section">
+        <h2 style="margin-bottom: 20px;">Ken Wish For Hiro.</h2>
+        
+        <div class="wishes-container">
+            <div class="wish-btn" onclick="showSurprise(1, this)">I</div>
+            <div class="wish-btn" onclick="showSurprise(2, this)">LOVE</div>
+            <div class="wish-btn" onclick="showSurprise(3, this)">YOU</div>
+        </div>
+
+        <div id="surprise-box">
+            <div class="content-card">
+                <img id="display-img" src="" alt="Surprise Photo" class="surprise-img">
+                <p id="display-text" class="surprise-text"></p>
+                <p style="margin-top: 20px; font-size: 0.8rem; color: #aaa;">(Click other wishes to see more!)</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; color: var(--sage-green);">
+        <p>Created with love for a special person 💚</p>
+    </footer>
+
+    <script>
+        const dataSurprise = {
+            1: {
+                img: "https://i.ibb.co.com/mgLpq1C/Proyek-Baru-97-AFDD3.png",
+                text: `Happy birthday.
+Gua cuma mau bilang I’m really, really grateful bisa kenal Hiro. Out of all the people, somehow I met you, and honestly, itu berarti banget buat gua.
+
+Thank you for always being there, udah jadi temen yang baik, and for making everything feel more fun and meaningful. Semoga di tahun ini Hiro makin deket sama semua yang Hiro mau, happiness, success, and all the good things you deserve.
+
+Stay being you ya, karena itu yang bikin lu special 🤍`
+            },
+            2: {
+                img: "https://i.ibb.co.com/d4y81KK9/2369906-r-H0561qn-1.png",
+                text: `ILY.
+I pray that on your special day, you’re surrounded by so much happiness, peace, and love. May your heart always feel light and your days be filled with positive things.
+
+I hope you’re always given good health, strength, and the courage to face anything that comes your way. May every step you take bring you closer to your dreams, and may everything you’ve been hoping for slowly come true.
+
+Semoga semua urusan Hiro dilancarkan, dan Hiro selalu dikelilingi orang-orang baik yang tulus. I hope this new year of your life brings you endless blessings, more opportunities, and so many reasons to smile.`
+            },
+            3: {
+                img: "https://i.ibb.co.com/MWKGPyM/22d586f935cdc754751197229d4f4f3f.jpg",
+                text: `Last but not Least, Hiro coba search @BHPO2 ditele`
+            }
+        };
+
+        function showSurprise(id, btn) {
+            const box = document.getElementById('surprise-box');
+            const displayImg = document.getElementById('display-img');
+            const displayText = document.getElementById('display-text');
+            const buttons = document.querySelectorAll('.wish-btn');
+
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            displayImg.src = dataSurprise[id].img;
+            displayText.innerText = dataSurprise[id].text;
+
+            box.style.display = 'block';
+
+            window.scrollTo({
+                top: box.offsetTop - 50,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
